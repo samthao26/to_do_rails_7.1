@@ -1,0 +1,42 @@
+<%= form_with(model: task, local:true, class:"needs-validation") do |form| %>
+  <% if task.errors.any? %>
+    <div class="alser alert-danger">
+      <h2><%= pluralize(task.errors.count, "error") %> prohibited this task from being saved:</h2>
+
+      <ul>
+        <% task.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, class:"form-label",style: "display: block" %>
+    <%= form.text_field :title, class:"form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description,class: "form-label", style: "display: block" %>
+    <%= form.text_area :description,class: "form-control", rows: 5 %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :status,class: "form-label", style: "display: block" %>
+    <%= form.select :status, options_for_select([["Please select", ""],["Pending", "pending"], [" In Process", "in process"], ["Done", "done"]]), {},class: "form-select"  %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :priority,class:"form-label", style: "display: block" %>
+    <%= form.select :priority, options_for_select([["Please select", ""],["High priority", "high_priority"], [" Medium priority", "medium_priority"], ["Low Priority", "low_priority"]]), {},class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :due_date,class: "form-label", style: "display: block" %>
+    <%= form.date_field :due_date,class:"form-control" %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
