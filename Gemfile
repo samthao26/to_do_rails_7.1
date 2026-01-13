@@ -53,7 +53,7 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
   #user area
-  gem "bootstrap", "~> 5.3.3"
+  gem "bootstrap", "~> 5.3.8"
   gem 'jquery-rails'
 end
 
